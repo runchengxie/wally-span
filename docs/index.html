@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wally Span · Webb wallpaper on Windows</title>
+<title>Webb Wallpaper · Webb wallpaper on Windows</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><strong>✦ &nbsp; Wally Span</strong>
-<nav><a href="index.zh-CN.html" lang="zh-CN">中文</a> &nbsp; <a href="https://github.com/runchengxie/wally-span">GitHub ↗</a></nav></header>
+<header><strong>✦ &nbsp; Webb Wallpaper</strong>
+<nav><a href="index.zh-CN.html" lang="zh-CN">中文</a> &nbsp; <a href="https://github.com/runchengxie/webb-wallpaper">GitHub ↗</a></nav></header>
 <main>
 <div class="hero">
 <div><small>WINDOWS 11 &nbsp; / &nbsp; POWERSHELL 7.4+</small>
@@ -18,19 +18,19 @@
 <figure aria-hidden="true"><div class="sky"></div><figcaption>4 680 × 2 560 &nbsp; / &nbsp; CENTER CROP</figcaption></figure>
 </div>
 <section id="setup"><h2>Preview the crop</h2>
-<p>Download and extract the <a href="https://github.com/runchengxie/wally-span/archive/refs/heads/main.zip">source ZIP</a>. Open PowerShell 7.4 or later in the folder containing Webb.ps1. Run the offline test, then download a preview without changing your wallpaper.</p>
+<p>Download and extract the <a href="https://github.com/runchengxie/webb-wallpaper/archive/refs/heads/main.zip">source ZIP</a>. Open PowerShell 7.4 or later in the folder containing Webb.ps1. Run the offline test, then download a preview without changing your wallpaper.</p>
 <pre><code>./Test-Webb.ps1
 ./Webb.ps1 -Preview</code></pre>
 <p>Open the printed file path. The fixed 4680 × 2560 crop suits one four-monitor layout and may cut off the edges on yours. The output also links to the original image and credits.</p></section>
 <section><h2>Schedule a daily change</h2>
-<p>Run as your desktop user. The first command schedules 9 AM local time while signed in. The second applies a wallpaper now. Turn off other wallpaper timers to avoid conflicts.</p>
+<p>If upgrading from Wally Span, run <code>Unregister-ScheduledTask -TaskName WallySpan-Webb</code> first. The new task uses a separate cache. Run as your desktop user. The first command schedules 9 AM local time while signed in. The second applies a wallpaper now. Turn off other wallpaper timers to avoid conflicts.</p>
 <pre><code>./Install-Webb.ps1 -Hour 9
-&amp; "$env:LOCALAPPDATA\WallySpan\bin\Webb.ps1"</code></pre>
+&amp; "$env:LOCALAPPDATA\WebbWallpaper\bin\Webb.ps1"</code></pre>
 <p>Run the installer again after updates. The script refreshes its gallery list every seven days and normally skips the last ten images. If downloads fail, a cached photo may repeat sooner.</p></section>
 <section><h2>Stop rotation</h2>
-<pre><code>Unregister-ScheduledTask -TaskName WallySpan-Webb -Confirm:$false</code></pre>
-<p>This removes the task and keeps your wallpaper and local files under <code>%LOCALAPPDATA%\WallySpan</code>.</p></section>
-<footer>Using Wally for Unsplash? See the separate <a href="https://github.com/runchengxie/wally-span#wally-session-watcher">Wally watcher</a>.
+<pre><code>Unregister-ScheduledTask -TaskName WebbWallpaper -Confirm:$false</code></pre>
+<p>This removes the task and keeps your wallpaper and local files under <code>%LOCALAPPDATA%\WebbWallpaper</code>.</p></section>
+<footer>Using Wally for Unsplash? See the separate <a href="https://github.com/runchengxie/webb-wallpaper#wally-session-watcher">Wally watcher</a>.
 <a href="https://esawebb.org/images/">ESA/Webb ↗</a></footer>
 </main>
 </body>

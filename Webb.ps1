@@ -1,7 +1,7 @@
 #requires -Version 7.4
 [CmdletBinding()]
 param(
-    [string]$Root = "$env:LOCALAPPDATA\WallySpan\Webb",
+    [string]$Root = "$env:LOCALAPPDATA\WebbWallpaper\Webb",
     [switch]$Preview,
     [switch]$Refresh,
     [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Id

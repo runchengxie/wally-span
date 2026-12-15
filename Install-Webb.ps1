@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param([ValidateRange(0,23)][int]$Hour = 9)
 $ErrorActionPreference = 'Stop'
-$name = 'WallySpan-Webb'
-$app = "$env:LOCALAPPDATA\WallySpan\bin"
+$name = 'WebbWallpaper'
+$app = "$env:LOCALAPPDATA\WebbWallpaper\bin"
 $pwsh = Join-Path $PSHOME 'pwsh.exe'
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $command = "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -File `"$app\Webb.ps1`""
