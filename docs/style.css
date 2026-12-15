@@ -1,0 +1,33 @@
+* { box-sizing: border-box }
+body { background: #0b1120; color: #f4f5fc; font: 17px/1.7 "Segoe UI",system-ui,sans-serif; margin: auto; width: min(1100px,90%) }
+header,footer,.hero { display:flex; justify-content:space-between; align-items:center; gap:24px }
+header,footer,section { padding: 26px 0; border-bottom:1px solid #30394b }
+a,small { color:#98e3db; text-underline-offset:4px }
+small,figcaption { font: 13px monospace; letter-spacing:1px }
+.hero { padding: 70px 0; border-bottom:1px solid #30394b }
+.hero>div { flex:1 }
+h1 { font-size:clamp(40px,5.5vw,72px); line-height:1.1; letter-spacing:-.045em; margin:24px 0 }
+:lang(zh-CN) h1 { line-height:1.24 }
+p,footer,figcaption { color:#c0cadb }
+.button { display:inline-block; background:#98e3db; color:#0b1120; padding:11px 20px; border-radius:7px; font-weight:600; text-decoration:none; margin-top:12px }
+a:hover { filter:brightness(1.2) }
+figure { margin:0; width:48%; text-align:right }
+.sky { aspect-ratio:468/256; border-radius:10px; box-shadow:0 0 80px #5655ab33; margin-bottom:14px;
+background:
+ linear-gradient(90deg,transparent 49.5%,#0b1120 49.5% 50.5%,transparent 50.5%),
+ linear-gradient(transparent 49%,#0b1120 49% 51%,transparent 51%),
+ radial-gradient(circle,#fff 1px,transparent 1.6px) 13px 7px/103px 83px,
+ radial-gradient(circle,#fffa .7px,transparent 1px) 0 0/37px 47px,
+ radial-gradient(ellipse 62% 115% at 14% -22%,#111935 40%,#665d9e 69%,#f6bd9f 80%,transparent 90%),
+ radial-gradient(ellipse 80% 110% at 86% 120%,#0b1531 45%,#2d6390 64%,#9fd4db 78%,transparent 92%),
+ linear-gradient(130deg,#fbba8f,#854c80,#171e43) }
+section { max-width:800px; margin:auto }
+h2 { margin:0; font-size:28px }
+code { overflow-wrap:anywhere; font-size:.93em; color:#b7f3eb }
+pre { padding:18px; background:#161f32; border-left:3px solid #98e3db; white-space:pre-wrap }
+footer { flex-wrap:wrap; border:0 }
+@media(max-width:780px) {
+ .hero { flex-direction:column; padding:36px 0 }
+ figure { width:100% }
+ body { font-size:16px }
+}

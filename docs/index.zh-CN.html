@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wally Span · Windows 多屏 Webb 壁纸</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>✦ &nbsp; Wally Span</strong>
+<nav><a href="./" lang="en">English</a> &nbsp; <a href="https://github.com/runchengxie/wally-span">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div><small>WINDOWS 11 &nbsp; / &nbsp; POWERSHELL 7.4+</small>
+<h1>让 Webb 影像<br>铺满多块屏幕</h1>
+<p>脚本每天从 ESA/Webb 图库选一张照片，用 Windows 的跨区模式铺满桌面。换完壁纸就退出，无需安装 Wally。</p>
+<a class="button" href="#setup">设置每日轮换 ↓</a></div>
+<figure aria-hidden="true"><div class="sky"></div><figcaption>4 680 × 2 560 &nbsp; / &nbsp; 居中裁剪</figcaption></figure>
+</div>
+<section id="setup"><h2>先看裁剪效果</h2>
+<p>下载并解压<a href="https://github.com/runchengxie/wally-span/archive/refs/heads/main.zip">源码压缩包</a>，在 Webb.ps1 所在目录打开 PowerShell 7.4 或更新版本。第一条命令运行离线测试，第二条下载预览图，桌面壁纸保持不变。</p>
+<pre><code>./Test-Webb.ps1
+./Webb.ps1 -Preview</code></pre>
+<p>打开命令输出的图片路径。脚本按一套四屏布局固定裁成 4680 × 2560，其他布局可能会截去画面边缘。输出中还附有原图及署名信息的链接。</p></section>
+<section><h2>设置每天更换的时间</h2>
+<p>用当前桌面账户执行。第一条命令设置本地时间每天上午 9 点运行，需要用户登录。第二条立即更换壁纸。建议关闭其他壁纸轮换任务，避免互相覆盖。</p>
+<pre><code>./Install-Webb.ps1 -Hour 9
+&amp; "$env:LOCALAPPDATA\WallySpan\bin\Webb.ps1"</code></pre>
+<p>更新源码后重新运行安装脚本。图库列表每七天刷新一次，通常会跳过最近十张图片。下载失败时，缓存图片可能提前重复。</p></section>
+<section><h2>停止轮换</h2>
+<pre><code>Unregister-ScheduledTask -TaskName WallySpan-Webb -Confirm:$false</code></pre>
+<p>这条命令只移除计划任务，保留当前壁纸和本地文件。文件目录为 <code>%LOCALAPPDATA%\WallySpan</code>。</p></section>
+<footer>如果你用 Wally 获取 Unsplash 照片，可单独使用 <a href="https://github.com/runchengxie/wally-span#wally-session-watcher">Wally 监听程序</a>。
+<a href="https://esawebb.org/images/">ESA/Webb ↗</a></footer>
+</main>
+</body>
+</html>

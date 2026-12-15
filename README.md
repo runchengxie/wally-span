@@ -1,5 +1,7 @@
 # Wally Span
 
+[Setup guide](https://runchengxie.github.io/wally-span/) · [中文指南](https://runchengxie.github.io/wally-span/index.zh-CN.html)
+
 Choose the scheduled Webb rotation for space photography or the session watcher for Wally. Disable competing automatic wallpaper changes if you want a single source to control the desktop.
 
 ## ESA Webb rotation
